@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import get_settings
 from app.core.exceptions import register_exception_handlers
-from app.routers import auth, links
+from app.routers import analytics, auth, links, redirect
 
 
 def create_app() -> FastAPI:
@@ -33,6 +33,9 @@ def create_app() -> FastAPI:
 
     app.include_router(auth.router)
     app.include_router(links.router)
+    app.include_router(analytics.router)
+    # Register catch-all redirect route last so /docs, /health, and /api/v1/* take precedence
+    app.include_router(redirect.router)
 
     return app
 
