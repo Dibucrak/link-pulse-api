@@ -28,7 +28,10 @@ class Settings(BaseSettings):
 
     ip_hash_salt: str = Field(alias="IP_HASH_SALT", min_length=16)
     short_code_length: int = Field(default=7, ge=5, le=12, alias="SHORT_CODE_LENGTH")
-    cors_origins: str = Field(default="http://localhost:3000,http://localhost:5173", alias="CORS_ORIGINS")
+    cors_origins: str = Field(
+        default="http://localhost:3000,http://localhost:5173",
+        alias="CORS_ORIGINS",
+    )
 
     @property
     def cors_origin_list(self) -> list[str]:
